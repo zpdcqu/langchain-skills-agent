@@ -7,6 +7,7 @@ Stream 工具函数和常量
 import sys
 from pathlib import Path, PurePath
 from enum import Enum
+from typing import Any, Optional
 
 
 # === 状态标记常量 ===
@@ -23,7 +24,7 @@ class ToolStatus(str, Enum):
     PENDING = "○"   # 等待 - 灰色
 
 
-def get_status_symbol(status: ToolStatus) -> str:
+def get_status_symbol(status: ToolStatus) -> str:  # type: ignore[assignment]
     """
     获取状态符号，Windows cmd.exe 使用 ASCII 备选
 
@@ -112,7 +113,7 @@ def is_success(content: str) -> bool:
     return not any(pattern in content for pattern in error_patterns)
 
 
-def resolve_path(file_path: str, working_directory: Path) -> Path:
+def resolve_path(file_path: str, working_directory: Path) -> Path:  # type: ignore[assignment]
     """
     解析文件路径，处理相对路径和 ~ 展开
 
@@ -129,7 +130,7 @@ def resolve_path(file_path: str, working_directory: Path) -> Path:
     return path
 
 
-def truncate(content: str, max_length: int, suffix: str = "\n... (truncated)") -> str:
+def truncate(content: str, max_length: int, suffix: str = "\n... (truncated)") -> str:  # type: ignore[assignment]
     """
     截断内容到指定长度
 
@@ -148,7 +149,7 @@ def truncate(content: str, max_length: int, suffix: str = "\n... (truncated)") -
 
 # === Claude Code 风格紧凑格式化 ===
 
-def format_tool_compact(name: str, args: dict | None) -> str:
+def format_tool_compact(name: str, args: dict | None) -> str:  # type: ignore[assignment]
     """
     格式化为 Claude Code 风格的紧凑格式：ToolName(arg1, arg2, ...)
 
@@ -236,7 +237,7 @@ def format_tool_compact(name: str, args: dict | None) -> str:
     return f"{name}({params_str})"
 
 
-def format_tree_output(lines: list[str], max_lines: int = 5, indent: str = "  ") -> str:
+def format_tree_output(lines: list[str], max_lines: int = 5, indent: str = "  ") -> str:  # type: ignore[assignment]
     """
     将输出格式化为树形结构（Claude Code 风格）
 
@@ -272,14 +273,14 @@ def format_tree_output(lines: list[str], max_lines: int = 5, indent: str = "  ")
     return "\n".join(result)
 
 
-def count_lines(content: str) -> int:
+def count_lines(content: str) -> int:  # type: ignore[assignment]
     """统计内容行数"""
     if not content:
         return 0
     return len(content.strip().split("\n"))
 
 
-def truncate_with_line_hint(content: str, max_lines: int = 5) -> tuple[str, int]:
+def truncate_with_line_hint(content: str, max_lines: int = 5) -> tuple[str, int]:  # type: ignore[assignment]
     """
     按行数截断内容，并返回剩余行数
 

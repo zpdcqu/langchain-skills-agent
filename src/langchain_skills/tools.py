@@ -31,7 +31,7 @@ class SkillAgentContext:
     通过 ToolRuntime[SkillAgentContext] 在 tool 中访问
     """
     skill_loader: SkillLoader
-    working_directory: Path = field(default_factory=Path.cwd)
+    working_directory: Path = field(default_factory=lambda: Path.cwd())
 
 
 @tool

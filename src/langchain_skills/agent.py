@@ -35,13 +35,13 @@ load_dotenv(override=True)
 
 
 # 默认配置
-DEFAULT_MODEL = "claude-sonnet-4-5-20250929"
+DEFAULT_MODEL = "claude-sonnet-4-20250601"
 DEFAULT_MAX_TOKENS = 16000
 DEFAULT_TEMPERATURE = 1.0  # Extended Thinking 要求温度为 1.0
 DEFAULT_THINKING_BUDGET = 10000
 
 
-def get_anthropic_credentials() -> tuple[str | None, str | None]:
+def get_anthropic_credentials() -> tuple[Optional[str], Optional[str]]:
     """
     获取 Anthropic API 认证信息
 
