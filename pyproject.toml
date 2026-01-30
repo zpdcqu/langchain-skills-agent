@@ -13,10 +13,16 @@ dependencies = [
     "langgraph>=1.0.0",
     "pyyaml>=6.0",
     "python-dotenv>=1.0",
+    # FastAPI Backend 依赖
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "websockets>=12.0",
+    "python-multipart>=0.0.6",
 ]
 
 [project.scripts]
 langchain-skills = "langchain_skills.cli:main"
+langchain-skills-server = "backend.app.main:main"
 
 [build-system]
 requires = ["hatchling"]

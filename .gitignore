@@ -20,3 +20,15 @@ build/
 
 # 输出目录
 output/
+
+# 前端依赖
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+frontend/.turbo/
+
+# 临时文件
+*.log
+nul
+page.html
+product-showcase.html

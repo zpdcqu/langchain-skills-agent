@@ -76,8 +76,17 @@ class TencentNewsCrawler(BaseNewsCrawler):
 
         window_data = self._extract_window_data(html_content)
 
-        author_name = window_data.get("media", "")
-        publish_time = window_data.get("pubtime", "")
+        # 处理问答类型的页面
+        entity_type = window_data.get("entity_type", "")
+        if entity_type == "question":
+            # 问答页面
+            card = window_data.get("card", {})
+            author_name = card.get("chlname", "")
+            publish_time = window_data.get("time", "")
+        else:
+            # 普通新闻页面
+            author_name = window_data.get("media", "")
+            publish_time = window_data.get("pubtime", "")
 
         return NewsMetaInfo(
             publish_time=publish_time.strip(),
@@ -87,8 +96,42 @@ class TencentNewsCrawler(BaseNewsCrawler):
 
     def parse_html_to_news_content(self, html_content: str) -> List[ContentItem]:
         contents = []
-        selector = Selector(text=html_content)
 
+        # 首先尝试从window.DATA提取内容
+        window_data = self._extract_window_data(html_content)
+
+        # 检查是否是问答类型页面
+        entity_type = window_data.get("entity_type", "")
+        if entity_type == "question":
+            # 问答页面 - 提取问题描述和相关文章
+            desc = window_data.get("desc", "")
+            if desc:
+                contents.append(ContentItem(type=ContentType.TEXT, content=desc, desc=desc))
+
+            # 添加相关文章信息
+            relate_info = window_data.get("relate_extend_infos", {})
+            if relate_info:
+                relate_title = relate_info.get("longTitle", relate_info.get("title", ""))
+                relate_abstract = relate_info.get("abstract", "")
+                relate_url = relate_info.get("url", "")
+
+                if relate_title:
+                    contents.append(ContentItem(type=ContentType.TEXT, content=f"\n\n相关文章：{relate_title}", desc=relate_title))
+                if relate_abstract:
+                    contents.append(ContentItem(type=ContentType.TEXT, content=relate_abstract, desc=relate_abstract))
+                if relate_url:
+                    contents.append(ContentItem(type=ContentType.TEXT, content=f"\n原文链接：{relate_url}", desc=relate_url))
+
+            # 添加图片（如果有）
+            thumbnails = window_data.get("thumbnails_qqnews", [])
+            for img_url in thumbnails:
+                if img_url:
+                    contents.append(ContentItem(type=ContentType.IMAGE, content=img_url, desc=img_url))
+
+            return contents
+
+        # 普通新闻页面 - 使用原有的解析逻辑
+        selector = Selector(text=html_content)
         elements = selector.xpath('//div[@class="rich_media_content"]/*')
         for element in elements:
             if element.root.tag == 'p':
@@ -118,7 +161,14 @@ class TencentNewsCrawler(BaseNewsCrawler):
     def parse_content(self, html: str) -> NewsItem:
         selector = Selector(text=html)
 
+        # 尝试从h1标签获取标题，如果没有则从title标签获取
         title = selector.xpath('//h1/text()').get("")
+        if not title:
+            title = selector.xpath('//title/text()').get("")
+            # 移除" _腾讯新闻"等后缀
+            if title:
+                title = title.split('_')[0].strip()
+
         if not title:
             raise ValueError("Failed to get title")
 

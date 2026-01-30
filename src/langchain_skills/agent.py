@@ -177,6 +177,7 @@ When a user request matches a skill's description, use the load_skill tool to ge
         init_kwargs = {
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
+            "model_provider": "anthropic",  # Explicitly set model provider
         }
 
         # 添加认证参数（支持第三方代理）
