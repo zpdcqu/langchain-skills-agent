@@ -6,6 +6,10 @@
 
 > **二开来源**: [NanmiCoder/skills-agent-proto](https://github.com/NanmiCoder/skills-agent-proto/tree/main)
 
+## Web UI 预览
+
+![Web UI Screenshot](docs/images/web-ui-screenshot.png)
+
 ## 特性
 
 - **Extended Thinking**: 显示模型的思考过程
