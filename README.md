@@ -4,7 +4,7 @@
 
 现在支持 **Web UI** 和 **CLI** 两种使用方式！
 
-> **B站视频**: [Skills到底怎么实现？我写了个Agent跑给你看](https://www.bilibili.com/video/BV1ZpzhBLE82)
+> **二开来源**: [NanmiCoder/skills-agent-proto](https://github.com/NanmiCoder/skills-agent-proto/tree/main)
 
 ## 特性
 
